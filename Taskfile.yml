@@ -58,7 +58,7 @@ tasks:
         sh: find infra -name '*.tftest.hcl' -exec dirname {} \; | sort -u
     cmds:
       - for: { var: TEST_DIRS }
-        cmd: echo "Testing {{.ITEM}}..." && cd "{{.ITEM}}" && terraform init -backend=false -input=false >/dev/null && terraform test
+        cmd: echo "Testing {{.ITEM}}..." && cd "{{.ITEM}}" && terraform init -backend=false -input=false -lockfile=readonly >/dev/null && terraform test
 
   coverage:
     desc: Not applicable to pure IaC; kept honest with a note (no fake metric)
@@ -73,7 +73,7 @@ tasks:
         sh: find infra/envs -mindepth 1 -maxdepth 1 -type d | sort
     cmds:
       - for: { var: ENV_DIRS }
-        cmd: echo "Validating {{.ITEM}}..." && cd "{{.ITEM}}" && terraform init -backend=false -input=false >/dev/null && terraform validate
+        cmd: echo "Validating {{.ITEM}}..." && cd "{{.ITEM}}" && terraform init -backend=false -input=false -lockfile=readonly >/dev/null && terraform validate
 
   run:
     desc: For IaC, "run" shows the plan
@@ -84,7 +84,7 @@ tasks:
     desc: Plan the selected env (ENV=dev by default; needs credentials + backend)
     dir: infra/envs/{{.ENV}}
     cmds:
-      - terraform init -input=false
+      - terraform init -input=false -lockfile=readonly
       - terraform plan
 
   security-scan:
