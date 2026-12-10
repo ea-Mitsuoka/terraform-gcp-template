@@ -41,6 +41,9 @@ jobs:
         with:
           ref: ${{ needs.release-please.outputs.tag_name }}
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          # Pinned to a release published before 2026-12-05 (HCSEC-2026-64).
+          terraform_version: "1.17.2"
       - uses: ./scripts/actions/release-gates
       # anchore/sbom-action only auto-detects a Release on release or tag-push events.
       # This workflow is a main-push workflow, so checkout(ref: tag) alone is not enough.

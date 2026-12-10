@@ -22,6 +22,8 @@ jobs:
       # Runtime setup for this stack (runners do not ship terraform)
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
+          # Pinned to a release published before 2026-12-05 (HCSEC-2026-64).
+          terraform_version: "1.17.2"
           terraform_wrapper: false
       - uses: ./scripts/actions/setup-task
       - run: task setup
@@ -47,6 +49,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
+          # Pinned to a release published before 2026-12-05 (HCSEC-2026-64).
+          terraform_version: "1.17.2"
           terraform_wrapper: false
       - uses: ./scripts/actions/setup-task
       - run: task setup
